@@ -575,8 +575,12 @@
         let lastCopiedMessage = '';
 
         function getMessengerUrl() {
-            return `https://www.facebook.com/${STORE_SETTINGS.messengerUsername}`;
-        }
+    const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+    if (isMobile) {
+        return `https://m.me/${STORE_SETTINGS.messengerUsername}`;
+    }
+    return `https://www.facebook.com/${STORE_SETTINGS.messengerUsername}`;
+}
 
         /**
          * Populate 58 Wilayas dropdown
