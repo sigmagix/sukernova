@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SukerNova | سوكر نوفا - حلويات ومملحات فاخرة</title>
+
+    <!-- Google Fonts: Playfair Display (Wordmark) & Tajawal (Arabic Typography) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Tailwind Custom Brand Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'sn-beige': '#fcf3e2',
+                        'sn-beige-dark': '#f4e6cc',
+                        'sn-brown': '#522717',
+                        'sn-brown-light': '#6e3722',
+                        'sn-pink': '#d8a7b1',
+                        'sn-pink-light': '#eed2d8',
+                        'sn-cherry': '#c91d3a',
+                    },
+                    fontFamily: {
+                        'arabic': ['Tajawal', '"Luftey Arabic"', 'sans-serif'],
+                        'brand': ['"Playfair Display"', 'serif'],
+                    },
+                    boxShadow: {
+                        'boutique': '0 10px 30px -10px rgba(82, 39, 23, 0.12)',
+                        'boutique-hover': '0 18px 36px -12px rgba(82, 39, 23, 0.2)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #fcf3e2;
+            color: #522717;
+            font-family: 'Tajawal', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #fcf3e2;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #d8a7b1;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #522717;
+        }
+
+        /* Floating Animation for Hero Logo Card */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+        .animate-float {
+            animation: floatSlow 5s ease-in-out infinite;
+        }
+
+        /* Toast Notification Animation */
+        @keyframes slideUpFade {
+            from { opacity: 0; transform: translate(-50%, 20px); }
+            to { opacity: 1; transform: translate(-50%, 0); }
+        }
+        .toast-enter {
+            animation: slideUpFade 0.3s ease-out forwards;
+        }
+
+        /* Wordmark Styling */
+        .wordmark {
+            font-family: 'Playfair Display', serif;
+            letter-spacing: -0.03em;
+            direction: ltr;
+            display: inline-flex;
+            align-items: baseline;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-sn-pink/40 selection:text-sn-brown">
+
+    <!-- ========================================== -->
+    <!-- STICKY NAVIGATION BAR                      -->
+    <!-- ========================================== -->
+    <header class="sticky top-0 z-40 bg-sn-beige/95 backdrop-blur-md border-b border-sn-pink/40 transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+
+                <!-- Brand Logo -->
+                <a href="#home" class="flex items-center gap-2.5 group focus:outline-none">
+                    <svg class="w-10 h-10 transition-transform duration-300 group-hover:scale-105 shrink-0" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <!-- Four-point Sparkles -->
+                        <path d="M22 36L24 31L26 36L31 38L26 40L24 45L22 40L17 38L22 36Z" fill="#522717"/>
+                        <path d="M78 28L79.5 24L81 28L85 29.5L81 31L79.5 35L78 31L74 29.5L78 28Z" fill="#522717"/>
+                        <!-- Cherry Stem & Leaves -->
+                        <path d="M51 34C50 22 44 16 38 14" stroke="#522717" stroke-width="2.5" stroke-linecap="round"/>
+                        <path d="M51 33C45 25 36 24 33 27C37 31 44 33 51 33Z" stroke="#522717" stroke-width="2.2" stroke-linejoin="round" fill="#fcf3e2"/>
+                        <path d="M52 33C58 24 66 23 68 26C64 31 58 33 52 33Z" stroke="#522717" stroke-width="2.2" stroke-linejoin="round" fill="#fcf3e2"/>
+                        <!-- Line-art Cake Slice -->
+                        <path d="M18 76H82C84 76 85 74 85 71V52C85 49 82 46 78 44L61 36C58 35 55 37 55 40C55 44 59 46 63 45" stroke="#522717" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M18 76C16 76 15 74 15 71V55C15 52 17 50 20 49L44 40" stroke="#522717" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M15 56C22 52 28 60 35 56C42 52 48 60 55 56C62 52 68 60 75 56C79 54 82 55 85 57" stroke="#522717" stroke-width="2.5" stroke-linecap="round"/>
+                        <path d="M16 68C25 63 32 72 42 67C52 62 60 72 70 67C76 64 81 66 84 68" stroke="#522717" stroke-width="2.2" stroke-linecap="round"/>
+                        <!-- Red Cherry -->
+                        <circle cx="51" cy="39" r="9.5" fill="#c91d3a"/>
+                        <path d="M54 34.5C56 35.5 57 37.5 57 39.5" stroke="#fcf3e2" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                    <div class="flex flex-col leading-none">
+                        <span class="wordmark text-2xl sm:text-3xl font-extrabold">
+                            <span class="text-sn-brown">Suker</span><span class="text-sn-pink">Nova</span>
+                        </span>
+                        <span class="text-[11px] font-medium text-sn-brown/70 mt-0.5">حلويات ومملحات فاخرة</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden lg:flex items-center gap-7 text-base font-bold text-sn-brown/85">
+                    <a href="#home" class="hover:text-sn-cherry transition-colors">الرئيسية</a>
+                    <a href="#products" class="hover:text-sn-cherry transition-colors">منتجاتنا</a>
+                    <a href="#how-to-order" class="hover:text-sn-cherry transition-colors">كيف تطلب</a>
+                    <a href="#contact" class="hover:text-sn-cherry transition-colors">تواصل معنا</a>
+                </nav>
+
+                <!-- Action Buttons (Admin + Order List + Mobile Menu) -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <!-- Store Manager / Upload Photos Button -->
+                    <button onclick="openAdminModal()" class="admin-only flex items-center gap-1.5 px-3 sm:px-4 py-2.5 rounded-full bg-sn-pink/30 hover:bg-sn-pink/50 border border-sn-pink/70 text-sn-brown font-bold text-xs sm:text-sm transition-all active:scale-95" title="إدارة الصور وماسنجر">
+                        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        </svg>
+                        <span class="hidden sm:inline">إدارة الصور وماسنجر</span>
+                    </button>
+
+                    <!-- Order List / Cart Button -->
+                    <button onclick="toggleCart(true)" class="relative flex items-center gap-2 bg-sn-brown text-sn-beige px-3.5 sm:px-4 py-2.5 rounded-full font-bold text-xs sm:text-sm shadow-boutique hover:bg-sn-brown-light transition-all active:scale-95">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
+                        </svg>
+                        <span class="hidden sm:inline">سلة الطلبية</span>
+                        <span id="cart-badge" class="bg-sn-pink text-sn-brown text-xs font-extrabold px-2 py-0.5 rounded-full min-w-[22px] text-center">0</span>
+                    </button>
+
+                    <!-- Mobile Menu Toggle -->
+                    <button onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-xl border border-sn-pink/60 text-sn-brown hover:bg-sn-pink/20 transition-colors" aria-label="القائمة">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Dropdown Menu -->
+            <div id="mobile-menu" class="hidden lg:hidden pb-4 pt-2 border-t border-sn-pink/30 space-y-1.5">
+                <a href="#home" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl font-bold text-sn-brown hover:bg-sn-pink/20">الرئيسية</a>
+                <a href="#products" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl font-bold text-sn-brown hover:bg-sn-pink/20">منتجاتنا</a>
+                <a href="#how-to-order" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl font-bold text-sn-brown hover:bg-sn-pink/20">كيف تطلب</a>
+                <a href="#contact" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl font-bold text-sn-brown hover:bg-sn-pink/20">تواصل معنا</a>
+                <button onclick="toggleMobileMenu(); openAdminModal();" class="admin-only w-full text-right px-4 py-2.5 rounded-xl font-bold text-sn-cherry bg-sn-pink/20">
+                    📷 إدارة الصور وإعدادات ماسنجر
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ========================================== -->
+    <!-- HERO SECTION                               -->
+    <!-- ========================================== -->
+    <section id="home" class="relative overflow-hidden pt-10 pb-16 lg:pt-20 lg:pb-24">
+        <div class="absolute top-0 left-0 w-72 h-72 bg-sn-pink/20 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2 pointer-events-none"></div>
+        <div class="absolute bottom-0 right-0 w-96 h-96 bg-sn-pink/15 rounded-full blur-3xl translate-x-1/3 translate-y-1/3 pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+
+                <!-- Hero Text -->
+                <div class="lg:col-span-7 text-center lg:text-right space-y-6">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-sn-pink/25 border border-sn-pink/50 text-sn-brown text-sm font-bold">
+                        <span class="w-2 h-2 rounded-full bg-sn-cherry"></span>
+                        <span>حلويات ومملحات جزائرية محضّرة يدوياً بكل حب</span>
+                    </div>
+
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-sn-brown leading-tight">
+                        أصالة المذاق وأناقة التقديم مع
+                        <span class="block mt-2 text-sn-cherry/90">سوكر نوفا</span>
+                    </h1>
+
+                    <p class="text-lg sm:text-xl text-sn-brown/80 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        نقدّم لكم تشكيلة مختارة من الحلويات التقليدية المعسلة، الحرشة الذهبية الهشة، والمملحات الراقية لمناسباتكم السعيدة وجمعاتكم العائلية.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#products" class="w-full sm:w-auto px-8 py-4 rounded-full bg-sn-brown text-sn-beige font-bold text-base shadow-boutique hover:bg-sn-brown-light hover:-translate-y-0.5 transition-all text-center">
+                            تصفح منتجاتنا
+                        </a>
+                        <button onclick="openDirectMessenger()" class="w-full sm:w-auto px-8 py-4 rounded-full bg-transparent border-2 border-sn-brown text-sn-brown font-bold text-base hover:bg-[#0084FF] hover:border-[#0084FF] hover:text-white transition-all flex items-center justify-center gap-2">
+                            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.36 2 2 6.13 2 11.7c0 2.91 1.19 5.44 3.14 7.17.16.13.26.35.27.57l.05 1.78c.04.57.61.94 1.13.71l1.98-.87c.17-.08.36-.1.55-.06.91.25 1.87.38 2.88.38 5.64 0 10-4.13 10-9.7C22 6.13 17.64 2 12 2zm6 7.46l-2.93 4.67c-.47.73-1.47.92-2.17.4l-2.33-1.75a.6.6 0 00-.72 0l-3.15 2.4c-.42.32-.97-.18-.69-.63l2.93-4.67c.47-.73 1.47-.92 2.17-.4l2.33 1.75a.6.6 0 00.72 0l3.15-2.4c.42-.32.97.18.69.63z"/></svg>
+                            <span>استفسر مباشرة عبر ماسنجر</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Hero Emblem Card -->
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="relative w-full max-w-md bg-sn-beige border-2 border-sn-pink/60 rounded-[2.5rem] p-7 sm:p-9 shadow-boutique text-center animate-float">
+                        <div class="border border-sn-pink/40 rounded-[2rem] p-6 sm:p-8 bg-gradient-to-b from-white/60 to-sn-beige">
+                            <svg class="w-52 h-44 mx-auto" viewBox="0 0 260 210" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="شعار سوكر نوفا">
+                                <path d="M52 88L55 80L58 88L66 91L58 94L55 102L52 94L44 91L52 88Z" stroke="#522717" stroke-width="1.8" fill="#fcf3e2"/>
+                                <path d="M198 62L201.5 52L205 62L215 65.5L205 69L201.5 79L198 69L188 65.5L198 62Z" stroke="#522717" stroke-width="1.8" fill="#fcf3e2"/>
+                                <path d="M232 132L234.5 125L237 132L244 134.5L237 137L234.5 144L232 137L225 134.5L232 132Z" stroke="#522717" stroke-width="1.6" fill="#fcf3e2"/>
+                                <path d="M132 82C125 56 105 42 103 28C101 16 112 12 120 14" stroke="#522717" stroke-width="3" stroke-linecap="round"/>
+                                <path d="M130 80C115 62 96 58 88 64C98 76 114 82 130 80Z" stroke="#522717" stroke-width="2.8" stroke-linejoin="round" fill="#fcf3e2"/>
+                                <path d="M100 66L124 78" stroke="#522717" stroke-width="1.6" stroke-linecap="round"/>
+                                <path d="M134 80C147 60 165 53 172 59C164 73 149 80 134 80Z" stroke="#522717" stroke-width="2.8" stroke-linejoin="round" fill="#fcf3e2"/>
+                                <path d="M162 62L138 78" stroke="#522717" stroke-width="1.6" stroke-linecap="round"/>
+                                <path d="M22 194C45 184 56 150 72 132C78 125 84 122 92 119L122 108" stroke="#522717" stroke-width="3.2" stroke-linecap="round"/>
+                                <path d="M72 132V168C72 174 75 178 82 178H206C212 178 216 174 216 168V134C216 126 211 120 204 115L168 92C160 87 152 92 152 99C152 108 164 114 176 110" stroke="#522717" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M72 134H188C199 134 210 136 216 140" stroke="#522717" stroke-width="2.6" stroke-linecap="round"/>
+                                <path d="M126 114C126 125 135 132 144 132C151 132 155 125 155 119C155 127 163 132 172 132C180 132 186 126 186 118" stroke="#522717" stroke-width="2.6" stroke-linecap="round"/>
+                                <path d="M78 164C92 148 106 148 118 160C130 172 144 150 158 158C172 166 186 148 200 160C205 164 210 165 214 164" stroke="#522717" stroke-width="2.6" stroke-linecap="round"/>
+                                <path d="M84 173H208" stroke="#522717" stroke-width="2" stroke-linecap="round"/>
+                                <path d="M132 82C122 80 113 87 113 98C113 109 122 117 132 117C142 117 151 109 151 98C151 87 142 80 132 82Z" fill="#c91d3a"/>
+                                <path d="M139 89C143 91 145 95 145 100" stroke="#fcf3e2" stroke-width="2.5" stroke-linecap="round"/>
+                            </svg>
+
+                            <div class="wordmark text-4xl sm:text-5xl font-extrabold mt-1">
+                                <span class="text-sn-brown">Suker</span><span class="text-sn-pink">Nova</span>
+                            </div>
+                            <p class="text-sm text-sn-brown/70 mt-2 font-medium">حلويات ومملحات للمناسبات والطلب اليومي</p>
+                        </div>
+
+                        <div class="absolute -bottom-4 left-1/2 -translate-x-1/2 bg-sn-brown text-sn-beige px-5 py-2 rounded-full text-xs font-bold shadow-md whitespace-nowrap">
+                            ✨ طلبات مسبقة طازجة يومياً
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- PRODUCTS SECTION ("منتجات سوكر نوفا")      -->
+    <!-- ========================================== -->
+    <section id="products" class="py-16 lg:py-24 bg-sn-beige-dark/40 border-y border-sn-pink/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <!-- Section Header -->
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <span class="text-sn-cherry font-bold text-sm tracking-wider">قائمة سوكر نوفا</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-sn-brown mt-2">منتجات سوكر نوفا</h2>
+                <p class="text-sn-brown/75 mt-3">اختر ما يناسب ذوقك ومناسبتك، وأرسل طلبك مباشرة عبر ماسنجر لتأكيد السعر والكمية.</p>
+            </div>
+
+            <!-- Category Filter Tabs -->
+            <div class="flex flex-wrap items-center justify-center gap-3 mb-12">
+                <button onclick="filterProducts('all')" data-cat="all" class="cat-btn px-6 py-2.5 rounded-full font-bold text-sm transition-all bg-sn-brown text-sn-beige shadow-sm">
+                    الكل
+                </button>
+                <button onclick="filterProducts('تقليدي')" data-cat="تقليدي" class="cat-btn px-6 py-2.5 rounded-full font-bold text-sm transition-all bg-sn-beige text-sn-brown border border-sn-pink/60 hover:bg-sn-pink/25">
+                    تقليدي
+                </button>
+                <button onclick="filterProducts('حلويات تقليدية')" data-cat="حلويات تقليدية" class="cat-btn px-6 py-2.5 rounded-full font-bold text-sm transition-all bg-sn-beige text-sn-brown border border-sn-pink/60 hover:bg-sn-pink/25">
+                    حلويات تقليدية
+                </button>
+                <button onclick="filterProducts('مملحات')" data-cat="مملحات" class="cat-btn px-6 py-2.5 rounded-full font-bold text-sm transition-all bg-sn-beige text-sn-brown border border-sn-pink/60 hover:bg-sn-pink/25">
+                    مملحات
+                </button>
+            </div>
+
+            <!-- Products Grid -->
+            <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
+                <!-- Populated dynamically via JS -->
+            </div>
+
+            <!-- Hidden Quick File Input for direct card upload -->
+            <input type="file" id="quick-image-input" accept="image/*" class="hidden" onchange="handleQuickImageUpload(event)">
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- CUSTOM ORDERS / EVENTS BANNER SECTION      -->
+    <!-- ========================================== -->
+    <section class="py-12 lg:py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="relative overflow-hidden bg-gradient-to-l from-sn-brown to-sn-brown-light text-sn-beige rounded-[2.5rem] p-8 sm:p-12 shadow-boutique border border-sn-pink/30">
+                <div class="absolute top-0 left-0 w-64 h-64 bg-sn-pink/15 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2 pointer-events-none"></div>
+                <div class="relative z-10 flex flex-col lg:flex-row items-center justify-between gap-8 text-center lg:text-right">
+                    <div class="space-y-3 max-w-2xl">
+                        <span class="inline-block px-4 py-1 rounded-full bg-sn-pink/25 text-sn-pink text-xs font-bold">✨ طلبيات خاصة للمناسبات</span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold leading-snug">
+                            أعراس، خطوبة، مناسبات عائلية، وبوكسات مشكلة حسب الطلب
+                        </h2>
+                        <p class="text-sn-beige/85 text-sm sm:text-base leading-relaxed">
+                            نجهز لكم صواني وبوكسات فاخرة من الحلويات التقليدية والمملحات بالكميات التي تناسب ضيوفكم ومناسباتكم السعيدة. تواصلوا معنا مسبقاً لتنسيق طلبيتكم بكل عناية.
+                        </p>
+                    </div>
+                    <button onclick="openEventsMessenger()" class="shrink-0 px-7 py-4 rounded-full bg-sn-beige text-sn-brown font-extrabold text-sm shadow-lg hover:bg-sn-pink hover:text-sn-brown transition-all active:scale-95 flex items-center gap-2.5">
+                        <svg class="w-5 h-5 fill-[#0084FF]" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.36 2 2 6.13 2 11.7c0 2.91 1.19 5.44 3.14 7.17.16.13.26.35.27.57l.05 1.78c.04.57.61.94 1.13.71l1.98-.87c.17-.08.36-.1.55-.06.91.25 1.87.38 2.88.38 5.64 0 10-4.13 10-9.7C22 6.13 17.64 2 12 2zm6 7.46l-2.93 4.67c-.47.73-1.47.92-2.17.4l-2.33-1.75a.6.6 0 00-.72 0l-3.15 2.4c-.42.32-.97-.18-.69-.63l2.93-4.67c.47-.73 1.47-.92 2.17-.4l2.33 1.75a.6.6 0 00.72 0l3.15-2.4c.42-.32.97.18.69.63z"/></svg>
+                        <span>اطلب بوكس مناسبتك عبر ماسنجر</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- HOW TO ORDER SECTION ("كيف تطلب؟")         -->
+    <!-- ========================================== -->
+    <section id="how-to-order" class="py-12 lg:py-20">
+                <!-- Step 2 -->
+                <div class="bg-white/65 border border-sn-pink/50 rounded-3xl p-8 text-center shadow-boutique space-y-4">
+                    <div class="w-14 h-14 mx-auto rounded-2xl bg-sn-pink text-sn-brown flex items-center justify-center text-2xl font-extrabold shadow-sm">
+                        2
+                    </div>
+                    <h3 class="text-xl font-extrabold text-sn-brown">نسخ الطلبية وفتح ماسنجر</h3>
+                    <p class="text-sm text-sn-brown/75 leading-relaxed">
+                        افتح سلة الطلبية، أدخل معلوماتك والولاية، واضغط على الزر ليتم نسخ تفاصيل طلبك تلقائياً وفتح محادثة ماسنجر لتقوم باللصق والإرسال.
+                    </p>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="bg-white/65 border border-sn-pink/50 rounded-3xl p-8 text-center shadow-boutique space-y-4">
+                    <div class="w-14 h-14 mx-auto rounded-2xl bg-sn-cherry text-white flex items-center justify-center text-2xl font-extrabold shadow-sm">
+                        3
+                    </div>
+                    <h3 class="text-xl font-extrabold text-sn-brown">تأكيد السعر والتوصيل</h3>
+                    <p class="text-sm text-sn-brown/75 leading-relaxed">
+                        نرد عليك فوراً على ماسنجر لتأكيد السعر النهائي حسب الكمية والمناسبة، وتحديد موعد التوصيل أو الاستلام.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+                <!-- Social & Messenger -->
+                <div class="space-y-3">
+                    <h4 class="text-lg font-bold text-sn-pink">تواصل معنا</h4>
+                    <p class="text-sm text-sn-beige/80">للطلبات والاستفسار عن الأسعار، راسلونا مباشرة على ماسنجر:</p>
+                    <div class="flex flex-wrap items-center gap-3 pt-2">
+                        <button onclick="openDirectMessenger()" class="px-5 py-2.5 rounded-full bg-[#0084FF] text-white text-sm font-bold hover:opacity-90 transition-opacity flex items-center gap-2">
+                            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.36 2 2 6.13 2 11.7c0 2.91 1.19 5.44 3.14 7.17.16.13.26.35.27.57l.05 1.78c.04.57.61.94 1.13.71l1.98-.87c.17-.08.36-.1.55-.06.91.25 1.87.38 2.88.38 5.64 0 10-4.13 10-9.7C22 6.13 17.64 2 12 2zm6 7.46l-2.93 4.67c-.47.73-1.47.92-2.17.4l-2.33-1.75a.6.6 0 00-.72 0l-3.15 2.4c-.42.32-.97-.18-.69-.63l2.93-4.67c.47-.73 1.47-.92 2.17-.4l2.33 1.75a.6.6 0 00.72 0l3.15-2.4c.42-.32.97.18.69.63z"/></svg>
+                            <span>Messenger</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-6 text-center text-xs text-sn-beige/60">
+                © 2026 <span class="font-brand text-sn-pink">SukerNova</span> (سوكر نوفا). جميع الحقوق محفوظة.
+            </div>
+        </div>
+    </footer>
+
+    <!-- ========================================== -->
+    <!-- SLIDE-OUT ORDER DRAWER ("سلة الطلبية")     -->
+    <!-- ========================================== -->
+    <div id="cart-overlay" onclick="toggleCart(false)" class="fixed inset-0 bg-sn-brown/50 backdrop-blur-xs z-50 hidden transition-opacity"></div>
+
+    <aside id="cart-drawer" class="fixed top-0 left-0 h-full w-full max-w-md bg-sn-beige z-50 shadow-2xl transform -translate-x-full transition-transform duration-300 flex flex-col">
+        <!-- Drawer Header -->
+        <div class="flex items-center justify-between p-5 border-b border-sn-pink/40 bg-white/60">
+            <h3 class="text-xl font-extrabold text-sn-brown flex items-center gap-2">
+                <span>سلة الطلبية</span>
+                <span id="drawer-count" class="text-xs bg-sn-pink/40 text-sn-brown px-2.5 py-0.5 rounded-full">0</span>
+            </h3>
+            <button onclick="toggleCart(false)" class="p-2 rounded-full hover:bg-sn-pink/30 text-sn-brown transition-colors" aria-label="إغلاق">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Drawer Body -->
+        <div class="flex-1 overflow-y-auto p-5 space-y-6">
+            <!-- Cart Items -->
+            <div id="cart-items-container" class="space-y-3">
+                <!-- Populated dynamically -->
+            </div>
+
+            <!-- Checkout Form -->
+            <div id="checkout-section" class="hidden space-y-4 pt-4 border-t border-sn-pink/40">
+                <!-- Pricing Notice -->
+                <div class="bg-sn-pink/20 border border-sn-pink/50 rounded-2xl p-3.5 text-xs text-sn-brown leading-relaxed font-medium">
+                    💬 <strong>ملاحظة:</strong> يتم تأكيد السعر النهائي وتكلفة التوصيل مباشرة عبر ماسنجر حسب الكمية والمناسبة.
+                </div>
+
+                <!-- Delivery / Pickup Toggle -->
+                <div>
+                    <label class="block text-sm font-bold text-sn-brown mb-2">طريقة الاستلام:</label>
+                    <div class="grid grid-cols-2 gap-2">
+                        <button type="button" id="del-home-btn" onclick="setDeliveryMethod('توصيل للمنزل')" class="p-3 rounded-2xl border-2 border-sn-brown bg-sn-brown text-sn-beige text-xs font-bold transition-all">
+                            توصيل للمنزل
+                        </button>
+                        <button type="button" id="del-pickup-btn" onclick="setDeliveryMethod('الاستلام من المحل')" class="p-3 rounded-2xl border-2 border-sn-pink/60 bg-white/60 text-sn-brown text-xs font-bold transition-all">
+                            الاستلام من المحل
+                        </button>
+                    </div>
+                </div>
+
+                <form id="checkout-form" class="space-y-3" onsubmit="submitOrderToMessenger(event)">
+                    <input type="text" id="cust-name" required placeholder="الاسم الكامل *" class="w-full px-4 py-3 rounded-xl bg-white/85 border border-sn-pink/60 text-sm text-sn-brown focus:outline-none focus:ring-2 focus:ring-sn-brown">
+
+                    <input type="tel" id="cust-phone" required placeholder="رقم الهاتف (مثال: 0550123456) *" class="w-full px-4 py-3 rounded-xl bg-white/85 border border-sn-pink/60 text-sm text-sn-brown focus:outline-none focus:ring-2 focus:ring-sn-brown text-right" dir="ltr">
+
+                    <select id="cust-wilaya" required class="w-full px-4 py-3 rounded-xl bg-white/85 border border-sn-pink/60 text-sm text-sn-brown focus:outline-none focus:ring-2 focus:ring-sn-brown">
+                        <!-- All 58 Algerian Wilayas populated via JS -->
+                    </select>
+
+                    <textarea id="cust-notes" rows="2" placeholder="ملاحظات إضافية أو تاريخ المناسبة المطلوب (اختياري)" class="w-full px-4 py-3 rounded-xl bg-white/85 border border-sn-pink/60 text-sm text-sn-brown focus:outline-none focus:ring-2 focus:ring-sn-brown"></textarea>
+
+                    <button type="submit" class="w-full py-4 rounded-full bg-[#0084FF] text-white font-extrabold text-sm shadow-boutique hover:opacity-95 transition-all active:scale-95 flex items-center justify-center gap-2">
+                        <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.36 2 2 6.13 2 11.7c0 2.91 1.19 5.44 3.14 7.17.16.13.26.35.27.57l.05 1.78c.04.57.61.94 1.13.71l1.98-.87c.17-.08.36-.1.55-.06.91.25 1.87.38 2.88.38 5.64 0 10-4.13 10-9.7C22 6.13 17.64 2 12 2zm6 7.46l-2.93 4.67c-.47.73-1.47.92-2.17.4l-2.33-1.75a.6.6 0 00-.72 0l-3.15 2.4c-.42.32-.97-.18-.69-.63l2.93-4.67c.47-.73 1.47-.92 2.17-.4l2.33 1.75a.6.6 0 00.72 0l3.15-2.4c.42-.32.97.18.69.63z"/></svg>
+                        <span>نسخ الطلبية وفتح ماسنجر</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </aside>
+
+    <!-- ========================================== -->
+    <!-- MESSENGER COPY & REDIRECT CONFIRM MODAL    -->
+    <!-- ========================================== -->
+    <div id="messenger-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-sn-brown/65 backdrop-blur-xs">
+        <div class="bg-sn-beige border-2 border-sn-pink rounded-[2rem] max-w-md w-full p-6 shadow-2xl space-y-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-10 h-10 rounded-full bg-[#0084FF]/15 text-[#0084FF] flex items-center justify-center">
+                        <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.36 2 2 6.13 2 11.7c0 2.91 1.19 5.44 3.14 7.17.16.13.26.35.27.57l.05 1.78c.04.57.61.94 1.13.71l1.98-.87c.17-.08.36-.1.55-.06.91.25 1.87.38 2.88.38 5.64 0 10-4.13 10-9.7C22 6.13 17.64 2 12 2zm6 7.46l-2.93 4.67c-.47.73-1.47.92-2.17.4l-2.33-1.75a.6.6 0 00-.72 0l-3.15 2.4c-.42.32-.97-.18-.69-.63l2.93-4.67c.47-.73 1.47-.92 2.17-.4l2.33 1.75a.6.6 0 00.72 0l3.15-2.4c.42-.32.97.18.69.63z"/></svg>
+                    </div>
+                    <h3 class="text-lg font-extrabold text-sn-brown">تم نسخ الطلبية بنجاح!</h3>
+                </div>
+                <button onclick="closeMessengerModal()" class="p-1.5 rounded-full hover:bg-sn-pink/30 text-sn-brown" aria-label="إغلاق">✕</button>
+            </div>
+
+            <p class="text-xs sm:text-sm text-sn-brown/85 leading-relaxed bg-sn-pink/20 border border-sn-pink/50 rounded-2xl p-3.5 font-medium">
+                ✅ تم نسخ تفاصيل طلبيتك بنجاح! اضغط على الزر أدناه لفتح ماسنجر، ثم اضغط <strong>لصق (Coller)</strong> وإرسال.
+            </p>
+
+            <!-- Copied Message Preview -->
+            <div class="bg-white/90 border border-sn-pink/40 rounded-2xl p-3.5 max-h-48 overflow-y-auto">
+                <pre id="messenger-message-preview" class="text-xs text-sn-brown whitespace-pre-wrap font-arabic leading-relaxed"></pre>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="space-y-2.5 pt-1">
+                <a id="messenger-open-link" href="https://m.me/sukernova" target="_blank" rel="noopener" onclick="closeMessengerModal()" class="w-full py-3.5 rounded-full bg-[#0084FF] text-white font-extrabold text-sm shadow-boutique hover:opacity-95 transition-all flex items-center justify-center gap-2">
+                    <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.36 2 2 6.13 2 11.7c0 2.91 1.19 5.44 3.14 7.17.16.13.26.35.27.57l.05 1.78c.04.57.61.94 1.13.71l1.98-.87c.17-.08.36-.1.55-.06.91.25 1.87.38 2.88.38 5.64 0 10-4.13 10-9.7C22 6.13 17.64 2 12 2zm6 7.46l-2.93 4.67c-.47.73-1.47.92-2.17.4l-2.33-1.75a.6.6 0 00-.72 0l-3.15 2.4c-.42.32-.97-.18-.69-.63l2.93-4.67c.47-.73 1.47-.92 2.17-.4l2.33 1.75a.6.6 0 00.72 0l3.15-2.4c.42-.32.97.18.69.63z"/></svg>
+                    <span>فتح ماسنجر الآن</span>
+                </a>
+                <button type="button" onclick="reCopyMessengerText()" class="w-full py-2.5 rounded-full bg-sn-pink/30 hover:bg-sn-pink/50 text-sn-brown font-bold text-xs transition-colors">
+                    📋 إعادة نسخ النص
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- BUILT-IN STORE MANAGER MODAL               -->
+    <!-- ("إدارة الصور وماسنجر")                    -->
+    <!-- ========================================== -->
+    <div id="admin-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-sn-brown/65 backdrop-blur-xs">
+        <div class="bg-sn-beige border-2 border-sn-pink rounded-[2rem] max-w-3xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+            <!-- Modal Header -->
+            <div class="flex items-center justify-between p-5 border-b border-sn-pink/40 bg-white/60">
+                <div>
+                    <h3 class="text-xl font-extrabold text-sn-brown">إدارة الصور وماسنجر</h3>
+                    <p class="text-xs text-sn-brown/70 mt-0.5">ارفع صور منتجاتك الأربع واضبط رابط صفحة فيسبوك ثم حمّل نسخة الموقع الجاهزة</p>
+                </div>
+                <button onclick="closeAdminModal()" class="p-2 rounded-full hover:bg-sn-pink/30 text-sn-brown transition-colors" aria-label="إغلاق">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Modal Scrollable Content -->
+            <div class="flex-1 overflow-y-auto p-5 space-y-6">
+                <!-- Store Settings (Facebook Messenger) -->
+                <div class="bg-white/70 border border-sn-pink/50 rounded-2xl p-4 space-y-3">
+                    <h4 class="font-extrabold text-sn-brown text-sm">1. إعدادات فيسبوك ماسنجر (Messenger)</h4>
+                    <div>
+                        <label class="block text-xs font-bold text-sn-brown mb-1">اسم المستخدم لصفحة فيسبوك أو الرابط الكامل (مثال: sukernova أو https://m.me/sukernova):</label>
+                        <input type="text" id="admin-messenger" oninput="updateMessengerPreview()" placeholder="sukernova" dir="ltr" class="w-full px-3.5 py-2.5 rounded-xl bg-sn-beige border border-sn-pink/60 text-sm text-sn-brown text-left focus:outline-none focus:ring-2 focus:ring-sn-brown">
+                        <p class="text-xs text-sn-brown/75 mt-2 flex items-center gap-1.5">
+                            <span>الرابط الناتج:</span>
+                            <span id="admin-messenger-preview" dir="ltr" class="font-mono font-bold text-[#0084FF]">https://m.me/sukernova</span>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Product Photos & Details Editor -->
+                <div class="space-y-3">
+                    <h4 class="font-extrabold text-sn-brown text-sm">2. صور وتفاصيل المنتجات الأربعة</h4>
+                    <div id="admin-products-list" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <!-- Populated dynamically -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modal Footer Actions -->
+            <div class="p-4 sm:p-5 border-t border-sn-pink/40 bg-white/60 flex flex-col sm:flex-row items-center justify-between gap-3">
+                <button onclick="saveAdminChanges()" class="w-full sm:w-auto px-6 py-3 rounded-full bg-sn-pink/40 hover:bg-sn-pink/60 text-sn-brown font-bold text-sm transition-colors">
+                    حفظ التغييرات للمعاينة
+                </button>
+                <button onclick="downloadStandaloneSite()" class="w-full sm:w-auto px-6 py-3 rounded-full bg-sn-brown hover:bg-sn-brown-light text-sn-beige font-bold text-sm shadow-boutique transition-all flex items-center justify-center gap-2">
+                    <span>⬇️ تحميل نسخة الموقع الجاهزة (index.html)</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none"></div>
+
+    <!-- ========================================== -->
+    <!-- JAVASCRIPT APPLICATION LOGIC               -->
+    <!-- ========================================== -->
+    <script>
+        /* ==========================================================================
+           EMBEDDED STORE DATA (Automatically updated when exporting index.html)
+           ========================================================================== */
+        /* SUKERNOVA_DATA_START */
+        const IS_PUBLISHED = false;
+
+        const DEFAULT_SETTINGS = {
+            messengerUsername: "sukernova"
+        };
+
+        const DEFAULT_PRODUCTS = [
+            {
+                id: 1,
+                name: "الفطير",
+                category: "تقليدي",
+                desc: "فطير تقليدي ذهبي محمر بعناية، هش وطري، مثالي مع القهوة أو الشاي والمناسبات العائلية.",
+                image: "images/ftir.jpg"
+            },
+            {
+                id: 2,
+                name: "المشكلة",
+                category: "حلويات تقليدية",
+                desc: "حلوى تقليدية جزائرية فاخرة منقوشة يدوياً، معسلة ومزينة بحبة جوز كاملة.",
+                image: "images/mchekla.jpg"
+            },
+            {
+                id: 3,
+                name: "ميني كرواسون مملح",
+                category: "مملحات",
+                desc: "ميني كرواسون مملح وهش محشو بحشوة لذيذة، مرشوش بالسمسم ومزين بحبة زيتون أسود.",
+                image: "images/mini-croissant.jpg"
+            },
+            {
+                id: 4,
+                name: "ميني تاكوس",
+                category: "مملحات",
+                desc: "مثلثات ميني تاكوس محمصة وشهية مقدمة في ورق دانتيل أنيق ومزينة بالزيتون الأخضر.",
+                image: "images/mini-tacos.jpg"
+            }
+        ];
+        /* SUKERNOVA_DATA_END */
+
+        // All 58 Algerian Wilayas
+        const ALGERIAN_WILAYAS = [
+            "01 - أدرار", "02 - الشلف", "03 - الأغواط", "04 - أم البواقي", "05 - باتنة",
+            "06 - بجاية", "07 - بسكرة", "08 - بشار", "09 - البليدة", "10 - البويرة",
+            "11 - تمنراست", "12 - تبسة", "13 - تلمسان", "14 - تيارت", "15 - تيزي وزو",
+            "16 - الجزائر", "17 - الجلفة", "18 - جيجل", "19 - سطيف", "20 - سعيدة",
+            "21 - سكيكدة", "22 - سيدي بلعباس", "23 - عنابة", "24 - قالمة", "25 - قسنطينة",
+            "26 - المدية", "27 - مستغانم", "28 - المسيلة", "29 - معسكر", "30 - ورقلة",
+            "31 - وهران", "32 - البيض", "33 - إليزي", "34 - برج بوعريريج", "35 - بومرداس",
+            "36 - الطارف", "37 - تندوف", "38 - تيسمسيلت", "39 - الوادي", "40 - خنشلة",
+            "41 - سوق أهراس", "42 - تيبازة", "43 - ميلة", "44 - عين الدفلى", "45 - النعامة",
+            "46 - عين تموشنت", "47 - غرداية", "48 - غليزان", "49 - تيميمون", "50 - برج باجي مختار",
+            "51 - أولاد جلال", "52 - بني عباس", "53 - عين صالح", "54 - عين قزام", "55 - تقرت",
+            "56 - جانت", "57 - المغير", "58 - المنيعة"
+        ];
+
+        // Runtime State
+        let storeSettings = { ...DEFAULT_SETTINGS };
+        let products = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
+        let cart = [];
+        let currentCategory = 'all';
+        let deliveryMethod = 'توصيل للمنزل';
+        let quickUploadProductId = null;
+        let cardQuantities = { 1: 1, 2: 1, 3: 1, 4: 1 };
+        let lastCopiedMessage = '';
+
+        /**
+         * Extract clean Facebook Page username/ID from user input
+         */
+        function cleanMessengerUsername(input) {
+            if (!input) return 'sukernova';
+            let cleaned = input.trim();
+            cleaned = cleaned.replace(/^https?:\/\/(www\.|m\.)?(facebook\.com|fb\.com|m\.me)\//i, '');
+            cleaned = cleaned.replace(/^@/, '');
+            cleaned = cleaned.split(/[/?#]/)[0];
+            return cleaned || 'sukernova';
+        }
+
+        function getMessengerUrl() {
+            return `https://m.me/${cleanMessengerUsername(storeSettings.messengerUsername)}`;
+        }
+
+        /**
+         * Load persisted data from localStorage if available
+         */
+        function loadPersistedData() {
+            if (IS_PUBLISHED) {
+                document.querySelectorAll('.admin-only').forEach(el => el.classList.add('hidden'));
+                return;
+            }
+            try {
+                const savedSettings = localStorage.getItem('sukernova_settings_v4');
+                const savedProducts = localStorage.getItem('sukernova_products_v4');
+                if (savedSettings) storeSettings = JSON.parse(savedSettings);
+                if (savedProducts) products = JSON.parse(savedProducts);
+            } catch (err) {
+                console.warn('LocalStorage unavailable:', err);
+            }
+        }
+
+        function saveToLocalStorage() {
+            try {
+                localStorage.setItem('sukernova_settings_v4', JSON.stringify(storeSettings));
+                localStorage.setItem('sukernova_products_v4', JSON.stringify(products));
+            } catch (err) {
+                showToast('ملاحظة: الصور كبيرة جداً للحفظ المؤقت، يمكنك تحميل نسخة index.html مباشرة');
+            }
+        }
+
+        /**
+         * Populate 58 Wilayas dropdown
+         */
+        function populateWilayas() {
+            const select = document.getElementById('cust-wilaya');
+            select.innerHTML = '<option value="">اختر الولاية *</option>' +
+                ALGERIAN_WILAYAS.map(w => `<option value="${w}">${w}</option>`).join('');
+        }
+
+        /**
+         * Render Products Grid with 1:1 Pure White (#ffffff) Studio Containers
+         */
+        function renderProducts(category = currentCategory) {
+            currentCategory = category;
+            const grid = document.getElementById('products-grid');
+            const filtered = category === 'all' ? products : products.filter(p => p.category === category);
+
+            grid.innerHTML = filtered.map(product => {
+                const qty = cardQuantities[product.id] || 1;
+                return `
+                <article class="group bg-[#ffffff] border border-sn-pink/50 rounded-3xl p-4 shadow-boutique hover:shadow-boutique-hover hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <!-- 1:1 Pure White Image Container -->
+                        <div class="relative aspect-square w-full bg-[#ffffff] rounded-2xl overflow-hidden border border-sn-pink/25 mb-4 flex items-center justify-center">
+                            <img
+                                src="${product.image}"
+                                alt="${product.name}"
+                                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                                onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
+                            >
+                            <!-- Styled Fallback Placeholder inviting owner to upload -->
+                            <div class="hidden absolute inset-0 flex flex-col items-center justify-center p-4 text-center bg-white">
+                                <div class="w-12 h-12 rounded-full bg-sn-beige flex items-center justify-center text-sn-brown mb-2 border border-sn-pink/50">
+                                    📷
+                                </div>
+                                <p class="text-xs font-bold text-sn-brown">${product.name}</p>
+                                ${!IS_PUBLISHED ? `
+                                <button onclick="triggerQuickUpload(${product.id})" class="admin-only mt-2.5 px-3.5 py-1.5 rounded-full bg-sn-pink/35 hover:bg-sn-pink/60 text-sn-brown text-xs font-bold transition-colors">
+                                    ارفع الصورة
+                                </button>` : ''}
+                            </div>
+
+                            <!-- Category Tag -->
+                            <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-sn-beige/95 backdrop-blur-xs text-sn-brown text-[11px] font-bold border border-sn-pink/40">
+                                ${product.category}
+                            </span>
+
+                            <!-- Quick Edit Photo Button on Hover -->
+                            ${!IS_PUBLISHED ? `
+                            <button onclick="triggerQuickUpload(${product.id})" class="admin-only absolute bottom-3 left-3 opacity-0 group-hover:opacity-100 transition-opacity px-3 py-1.5 rounded-full bg-sn-brown/85 text-sn-beige text-[11px] font-bold shadow-sm hover:bg-sn-brown" title="تغيير صورة المنتج">
+                                📷 تغيير الصورة
+                            </button>` : ''}
+                        </div>
+
+                        <!-- Product Title & Description -->
+                        <h3 class="text-lg font-extrabold text-sn-brown leading-snug">${product.name}</h3>
+                        <p class="text-xs text-sn-brown/75 mt-1.5 leading-relaxed">${product.desc}</p>
+                    </div>
+
+                    <!-- Messenger Price Badge, Quantity & Actions -->
+                    <div class="mt-5 pt-4 border-t border-sn-pink/30 space-y-3">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sn-pink/25 text-sn-brown text-xs font-extrabold border border-sn-pink/50">
+                                <span class="w-1.5 h-1.5 rounded-full bg-sn-cherry"></span>
+                                السعر عبر ماسنجر
+                            </span>
+                            <!-- Quantity Selector -->
+                            <div class="flex items-center gap-1.5 bg-sn-beige rounded-full px-1.5 py-1 border border-sn-pink/50">
+                                <button onclick="changeCardQty(${product.id}, -1)" class="w-6 h-6 rounded-full bg-white text-sn-brown font-bold text-xs hover:bg-sn-pink/30 transition-colors" aria-label="إنقاص الكمية">-</button>
+                                <span id="card-qty-${product.id}" class="w-5 text-center text-xs font-extrabold text-sn-brown">${qty}</span>
+                                <button onclick="changeCardQty(${product.id}, 1)" class="w-6 h-6 rounded-full bg-white text-sn-brown font-bold text-xs hover:bg-sn-pink/30 transition-colors" aria-label="زيادة الكمية">+</button>
+                            </div>
+                        </div>
+
+                        <div class="space-y-2">
+                            <button onclick="addToCart(${product.id})" class="w-full py-2.5 px-3 rounded-full bg-sn-brown text-sn-beige text-xs font-bold hover:bg-sn-brown-light transition-all active:scale-95">
+                                أضف للطلبية +
+                            </button>
+                            <button onclick="inquireProductMessenger(${product.id})" class="w-full py-2.5 px-3 rounded-full bg-sn-beige/80 border border-sn-brown/25 text-sn-brown text-xs font-bold hover:bg-[#0084FF] hover:text-white hover:border-[#0084FF] transition-all">
+                                استفسر عبر ماسنجر
+                            </button>
+                        </div>
+                    </div>
+                </article>
+            `}).join('');
+        }
+
+        /**
+         * Change Quantity on Product Card before adding to cart
+         */
+        function changeCardQty(productId, delta) {
+            const current = cardQuantities[productId] || 1;
+            const next = Math.max(1, current + delta);
+            cardQuantities[productId] = next;
+            const el = document.getElementById(`card-qty-${productId}`);
+            if (el) el.textContent = next;
+        }
+
+        /**
+         * Filter Products by Category
+         */
+        function filterProducts(category) {
+            renderProducts(category);
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                if (btn.dataset.cat === category) {
+                    btn.className = 'cat-btn px-6 py-2.5 rounded-full font-bold text-sm transition-all bg-sn-brown text-sn-beige shadow-sm';
+                } else {
+                    btn.className = 'cat-btn px-6 py-2.5 rounded-full font-bold text-sm transition-all bg-sn-beige text-sn-brown border border-sn-pink/60 hover:bg-sn-pink/25';
+                }
+            });
+        }
+
+        /**
+         * Direct Quick Image Upload from Product Card
+         */
+        function triggerQuickUpload(productId) {
+            quickUploadProductId = productId;
+            document.getElementById('quick-image-input').click();
+        }
+
+        function handleQuickImageUpload(event) {
+            const file = event.target.files[0];
+            if (!file || !quickUploadProductId) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const product = products.find(p => p.id === quickUploadProductId);
+                if (product) {
+                    product.image = e.target.result;
+                    saveToLocalStorage();
+                    renderProducts();
+                    showToast(`تم تحديث صورة "${product.name}" بنجاح ✨`);
+                }
+            };
+            reader.readAsDataURL(file);
+            event.target.value = '';
+        }
+
+        /**
+         * Order List (Cart) Functions
+         */
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+
+            const qtyToAdd = cardQuantities[productId] || 1;
+            const existing = cart.find(item => item.id === productId);
+            if (existing) {
+                existing.qty += qtyToAdd;
+            } else {
+                cart.push({ id: product.id, name: product.name, qty: qtyToAdd });
+            }
+
+            // Reset card quantity to 1 after adding
+            cardQuantities[productId] = 1;
+            const el = document.getElementById(`card-qty-${productId}`);
+            if (el) el.textContent = 1;
+
+            updateCartUI();
+            showToast(`تمت إضافة "${product.name}" (الكمية: ${qtyToAdd}) لقائمة الطلب ✨`);
+        }
+
+        function updateQty(index, delta) {
+            if (!cart[index]) return;
+            cart[index].qty += delta;
+            if (cart[index].qty <= 0) cart.splice(index, 1);
+            updateCartUI();
+        }
+
+        function removeItem(index) {
+            cart.splice(index, 1);
+            updateCartUI();
+        }
+
+        function setDeliveryMethod(method) {
+            deliveryMethod = method;
+            const homeBtn = document.getElementById('del-home-btn');
+            const pickupBtn = document.getElementById('del-pickup-btn');
+
+            if (method === 'توصيل للمنزل') {
+                homeBtn.className = 'p-3 rounded-2xl border-2 border-sn-brown bg-sn-brown text-sn-beige text-xs font-bold transition-all';
+                pickupBtn.className = 'p-3 rounded-2xl border-2 border-sn-pink/60 bg-white/60 text-sn-brown text-xs font-bold transition-all';
+            } else {
+                pickupBtn.className = 'p-3 rounded-2xl border-2 border-sn-brown bg-sn-brown text-sn-beige text-xs font-bold transition-all';
+                homeBtn.className = 'p-3 rounded-2xl border-2 border-sn-pink/60 bg-white/60 text-sn-brown text-xs font-bold transition-all';
+            }
+        }
+
+        function updateCartUI() {
+            const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+            document.getElementById('cart-badge').textContent = totalItems;
+            document.getElementById('drawer-count').textContent = totalItems;
+
+            const container = document.getElementById('cart-items-container');
+            const checkoutSection = document.getElementById('checkout-section');
+
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-12 space-y-3">
+                        <div class="text-4xl">🥐</div>
+                        <p class="font-bold text-sn-brown">سلة الطلبية فارغة حالياً</p>
+                        <p class="text-xs text-sn-brown/65">أضف المنتجات التي ترغب بها وسنؤكد لك السعر عبر ماسنجر.</p>
+                    </div>
+                `;
+                checkoutSection.classList.add('hidden');
+            } else {
+                container.innerHTML = cart.map((item, idx) => `
+                    <div class="bg-white/80 border border-sn-pink/40 rounded-2xl p-3.5 flex items-center justify-between gap-3">
+                        <div class="flex-1">
+                            <h4 class="text-sm font-bold text-sn-brown leading-snug">${item.name}</h4>
+                            <p class="text-[11px] font-medium text-sn-cherry mt-0.5">السعر عبر ماسنجر</p>
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <button onclick="updateQty(${idx}, -1)" class="w-7 h-7 rounded-full bg-sn-beige border border-sn-pink/60 text-sn-brown font-bold hover:bg-sn-pink/30">-</button>
+                            <span class="w-6 text-center text-sm font-bold text-sn-brown">${item.qty}</span>
+                            <button onclick="updateQty(${idx}, 1)" class="w-7 h-7 rounded-full bg-sn-beige border border-sn-pink/60 text-sn-brown font-bold hover:bg-sn-pink/30">+</button>
+                            <button onclick="removeItem(${idx})" class="mr-1 p-1.5 text-sn-brown/50 hover:text-sn-cherry" aria-label="حذف">✕</button>
+                        </div>
+                    </div>
+                `).join('');
+                checkoutSection.classList.remove('hidden');
+            }
+        }
+
+        /**
+         * Clipboard Helper (iFrame-safe with execCommand fallback)
+         */
+        function copyTextToClipboard(text) {
+            const fallbackCopy = () => {
+                const textarea = document.createElement('textarea');
+                textarea.value = text;
+                textarea.style.position = 'fixed';
+                textarea.style.opacity = '0';
+                document.body.appendChild(textarea);
+                textarea.focus();
+                textarea.select();
+                try {
+                    document.execCommand('copy');
+                } catch (err) {
+                    console.warn('Fallback copy failed:', err);
+                }
+                document.body.removeChild(textarea);
+            };
+
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(text).catch(fallbackCopy);
+            } else {
+                fallbackCopy();
+            }
+        }
+
+        /**
+         * Smart Messenger Flow: Copy Message + Show Confirmation Modal
+         */
+        function triggerMessengerFlow(message) {
+            lastCopiedMessage = message;
+            copyTextToClipboard(message);
+
+            document.getElementById('messenger-message-preview').textContent = message;
+            document.getElementById('messenger-open-link').href = getMessengerUrl();
+
+            const modal = document.getElementById('messenger-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeMessengerModal() {
+            const modal = document.getElementById('messenger-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function reCopyMessengerText() {
+            if (!lastCopiedMessage) return;
+            copyTextToClipboard(lastCopiedMessage);
+            showToast('تمت إعادة نسخ النص بنجاح 📋');
+        }
+
+        function openDirectMessenger() {
+            const msg = 'مرحباً سوكر نوفا 🍰، أود الاستفسار عن أسعار منتجاتكم وطريقة الطلب.';
+            triggerMessengerFlow(msg);
+        }
+
+        function openEventsMessenger() {
+            const msg = 'مرحباً سوكر نوفا ✨، أود الاستفسار عن طلبيات المناسبات والبوكسات المشكلة (أعراس / خطوبة / مناسبة عائلية).';
+            triggerMessengerFlow(msg);
+        }
+
+        function inquireProductMessenger(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+            const qty = cardQuantities[productId] || 1;
+            const msg = `مرحباً سوكر نوفا 🍰، أود الاستفسار عن سعر وتفاصيل:\n• ${product.name} — الكمية: ${qty}`;
+            triggerMessengerFlow(msg);
+        }
+
+        function submitOrderToMessenger(event) {
+            event.preventDefault();
+            if (cart.length === 0) return;
+
+            const name = document.getElementById('cust-name').value.trim();
+            const phone = document.getElementById('cust-phone').value.trim();
+            const wilaya = document.getElementById('cust-wilaya').value;
+            const notes = document.getElementById('cust-notes').value.trim();
+
+            const itemsList = cart.map(item => `• ${item.name} — الكمية: ${item.qty}`).join('\n');
+
+            let message = `مرحباً سوكر نوفا 🍰، أود تأكيد طلبيتي ومعرفة السعر النهائي:\n\n`;
+            message += `📋 المنتجات المطلوبة:\n${itemsList}\n\n`;
+            message += `👤 الاسم: ${name}\n`;
+            message += `📱 الهاتف: ${phone}\n`;
+            message += `📍 الولاية: ${wilaya}\n`;
+            message += `📦 طريقة الاستلام: ${deliveryMethod}\n`;
+            if (notes) message += `📝 ملاحظات / التاريخ: ${notes}\n`;
+
+            toggleCart(false);
+            triggerMessengerFlow(message);
+        }
+
+        /**
+         * Store Manager Modal ("إدارة الصور وماسنجر")
+         */
+        function openAdminModal() {
+            document.getElementById('admin-messenger').value = storeSettings.messengerUsername;
+            updateMessengerPreview();
+            renderAdminProducts();
+
+            const modal = document.getElementById('admin-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function updateMessengerPreview() {
+            const inputVal = document.getElementById('admin-messenger').value;
+            const previewEl = document.getElementById('admin-messenger-preview');
+            if (previewEl) {
+                previewEl.textContent = `https://m.me/${cleanMessengerUsername(inputVal)}`;
+            }
+        }
+
+        function closeAdminModal() {
+            const modal = document.getElementById('admin-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function renderAdminProducts() {
+            const list = document.getElementById('admin-products-list');
+            list.innerHTML = products.map((p, idx) => `
+                <div class="bg-white/80 border border-sn-pink/50 rounded-2xl p-3.5 space-y-3">
+                    <div class="flex items-center gap-3">
+                        <div class="w-16 h-16 rounded-xl bg-white border border-sn-pink/40 overflow-hidden shrink-0 flex items-center justify-center">
+                            <img id="admin-preview-${p.id}" src="${p.image}" alt="${p.name}" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/100x100/ffffff/522717?text=صورة'">
+                        </div>
+                        <div class="flex-1">
+                            <label class="inline-block px-3 py-1.5 rounded-full bg-sn-brown text-sn-beige text-xs font-bold cursor-pointer hover:bg-sn-brown-light transition-colors">
+                                📷 اختر صورة من جهازك
+                                <input type="file" accept="image/*" class="hidden" onchange="handleAdminFileSelect(${idx}, event)">
+                            </label>
+                            <p class="text-[10px] text-sn-brown/60 mt-1">يفضل الصور المربعة ذات الخلفية البيضاء</p>
+                        </div>
+                    </div>
+                    <input type="text" id="admin-name-${idx}" value="${p.name}" class="w-full px-3 py-2 rounded-xl bg-sn-beige border border-sn-pink/50 text-xs font-bold text-sn-brown focus:outline-none focus:ring-1 focus:ring-sn-brown">
+                    <textarea id="admin-desc-${idx}" rows="2" class="w-full px-3 py-2 rounded-xl bg-sn-beige border border-sn-pink/50 text-xs text-sn-brown focus:outline-none focus:ring-1 focus:ring-sn-brown">${p.desc}</textarea>
+                </div>
+            `).join('');
+        }
+
+        function handleAdminFileSelect(index, event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                products[index].image = e.target.result;
+                const preview = document.getElementById(`admin-preview-${products[index].id}`);
+                if (preview) preview.src = e.target.result;
+                showToast(`تم تجهيز صورة "${products[index].name}"`);
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function collectAdminInputs() {
+            const ms = document.getElementById('admin-messenger').value.trim();
+            if (ms) storeSettings.messengerUsername = cleanMessengerUsername(ms);
+
+            products.forEach((p, idx) => {
+                const nameEl = document.getElementById(`admin-name-${idx}`);
+                const descEl = document.getElementById(`admin-desc-${idx}`);
+                if (nameEl) p.name = nameEl.value.trim() || p.name;
+                if (descEl) p.desc = descEl.value.trim() || p.desc;
+            });
+        }
+
+        function saveAdminChanges() {
+            collectAdminInputs();
+            saveToLocalStorage();
+            renderProducts();
+            closeAdminModal();
+            showToast('تم حفظ الصور وإعدادات ماسنجر بنجاح ✨');
+        }
+
+        /**
+         * Export Standalone index.html with Embedded Base64 Images & Messenger Settings
+         */
+        function downloadStandaloneSite() {
+            collectAdminInputs();
+            saveToLocalStorage();
+            renderProducts();
+
+            const rawHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+            const replacementData = `/* SUKERNOVA_DATA_START */
+        const IS_PUBLISHED = true;
+
+        const DEFAULT_SETTINGS = ${JSON.stringify(storeSettings, null, 8)};
+
+        const DEFAULT_PRODUCTS = ${JSON.stringify(products, null, 8)};
+        /* SUKERNOVA_DATA_END */`;
+
+            const updatedHtml = rawHtml.replace(
+                /\/\* SUKERNOVA_DATA_START \*\/[\s\S]*?\/\* SUKERNOVA_DATA_END \*\//,
+                replacementData
+            );
+
+            const blob = new Blob([updatedHtml], { type: 'text/html;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'index.html';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+
+            showToast('تم تحميل ملف index.html الجاهز بالصور بنجاح 🎉');
+        }
+
+        /**
+         * UI Toggles & Toast Helper
+         */
+        function toggleCart(open) {
+            const drawer = document.getElementById('cart-drawer');
+            const overlay = document.getElementById('cart-overlay');
+            if (open) {
+                overlay.classList.remove('hidden');
+                drawer.classList.remove('-translate-x-full');
+            } else {
+                overlay.classList.add('hidden');
+                drawer.classList.add('-translate-x-full');
+            }
+        }
+
+        function toggleMobileMenu() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        }
+
+        function showToast(text) {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = 'toast-enter bg-sn-brown text-sn-beige px-6 py-3 rounded-full shadow-xl text-sm font-bold border border-sn-pink/50 whitespace-nowrap';
+            toast.textContent = text;
+            container.innerHTML = '';
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transition = 'opacity 0.3s ease';
+                setTimeout(() => toast.remove(), 300);
+            }, 2800);
+        }
+
+        // Initialize Application
+        document.addEventListener('DOMContentLoaded', () => {
+            loadPersistedData();
+            populateWilayas();
+            renderProducts('all');
+            updateCartUI();
+        });
+    </script>
+</body>
+</html>
